@@ -1,0 +1,6 @@
+<view class="container">
+  <view wx:if="{{signin_success}}" class="success">签到成功！</view>
+  <view wx:else>
+    <button type="primary" bindtap="doSignIn">点击签到</button>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+<view class="container">
+  <view wx:for="{{list}}" wx:key="id" class="card">
+    <view class="order-no">订单号：{{item.order_no}}</view>
+    <view class="amount">¥{{item.amount}}</view>
+    <view class="status">{{item.status==0?'待支付':item.status==1?'已支付':'已关闭'}}</view>
+  </view>
+  <view wx:if="{{!list.length}}" class="empty">暂无订单</view>
+</view>

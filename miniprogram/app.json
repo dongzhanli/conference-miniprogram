@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/conference/detail/detail",
+    "pages/register/register",
+    "pages/pay/pay",
+    "pages/my/my",
+    "pages/my/registrations/registrations",
+    "pages/my/orders/orders",
+    "pages/signin/signin"
+  ],
+  "window": {
+    "navigationBarTitleText": "会议报名",
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "list": [
+      { "pagePath": "pages/index/index", "text": "会议" },
+      { "pagePath": "pages/my/my", "text": "我的" }
+    ]
+  }
+}

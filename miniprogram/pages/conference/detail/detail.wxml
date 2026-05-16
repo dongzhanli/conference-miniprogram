@@ -1,0 +1,40 @@
+<view class="container">
+  <!-- 封面图 -->
+  <view class="hero" wx:if="{{conference.cover_image}}">
+    <image src="{{conference.cover_image}}" mode="aspectFill"/>
+  </view>
+
+  <!-- 会议信息 -->
+  <view class="info">
+    <view class="title">{{conference.title}}</view>
+    <view class="meta">
+      <text class="icon-time"></text>
+      {{conference.start_time}} 至 {{conference.end_time}}
+    </view>
+    <view class="meta">
+      <text class="icon-location"></text>
+      {{conference.location}}
+    </view>
+    <view class="desc">{{conference.description}}</view>
+  </view>
+
+  <!-- 票种选择 -->
+  <view class="tickets">
+    <view class="section-title">选择票种</view>
+    <view wx:for="{{tickets}}" wx:key="id"
+      class="ticket-card {{selectedTicket==item.id?'active':''}}"
+      bindtap="selectTicket" data-tid="{{item.id}}">
+      <view class="ticket-header">
+        <view class="ticket-name">{{item.name}}</view>
+        <view class="ticket-price">¥{{item.price}}</view>
+      </view>
+      <view class="ticket-desc">{{item.description}}</view>
+      <view class="ticket-quota">剩余 {{item.quota - item.sold_count}} 张</view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <button type="primary" bindtap="goRegister">立即报名</button>
+  </view>
+</view>
