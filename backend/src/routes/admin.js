@@ -28,7 +28,7 @@ router.use(authMiddleware);
 router.get('/stats/dashboard', async (ctx) => {
   try {
     const conferenceCount = db.prepare('SELECT COUNT(*) as count FROM conferences').get().count;
-    const registrationCount = db.prepare('SELECT COUNT(*) as count FROM registrations').get().count;
+    const registrationCount = db.prepare('SELECT COUNT(*) as count FROM registrations WHERE status IN (1,2)').get().count;
     const orderCount = db.prepare('SELECT COUNT(*) as count FROM orders WHERE status = 1').get().count;
     const totalRevenue = db.prepare('SELECT COALESCE(SUM(amount), 0) as total FROM orders WHERE status = 1').get().total;
     
@@ -207,12 +207,33 @@ router.post('/orders/:id/refund', async (ctx) => {
     const { id } = ctx.params;
     const { amount, reason } = ctx.request.body;
     
+    const order = db.prepare('SELECT registration_id FROM orders WHERE id = ?').get(id);
+    
     db.prepare(`
       UPDATE orders SET status = 2, refund_amount = ?, refund_reason = ?, refund_status = 1
       WHERE id = ?
     `).run(amount, reason, id);
     
+    if (order?.registration_id) {
+      db.prepare('UPDATE registrations SET status = 3 WHERE id = ?').run(order.registration_id);
+    }
+    
     ctx.body = { code: 0, message: '退款成功' };
+  } catch (e) {
+    ctx.body = { code: 500, message: e.message };
+  }
+});
+
+// 会议报名排行
+router.get('/conference-rank', async (ctx) => {
+  try {
+    const list = db.prepare(`
+      SELECT c.id, c.title,
+        (SELECT COUNT(*) FROM registrations WHERE conference_id = c.id AND status IN (1,2)) as count
+      FROM conferences c
+      ORDER BY count DESC
+    `).all();
+    ctx.body = { code: 0, data: list };
   } catch (e) {
     ctx.body = { code: 500, message: e.message };
   }

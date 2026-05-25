@@ -62,7 +62,8 @@ export const orderApi = {
 
 // 统计相关
 export const statsApi = {
-  dashboard: () => api.get('/admin/stats/dashboard')
+  dashboard: () => api.get('/admin/stats/dashboard'),
+  conferenceRank: () => api.get('/admin/conference-rank')
 }
 
 // 登录

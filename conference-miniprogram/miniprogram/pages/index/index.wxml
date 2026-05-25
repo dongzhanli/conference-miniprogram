@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="header">会议列表</view>
+  <view wx:for="{{conferences}}" wx:key="id" class="card" bindtap="goDetail" data-id="{{item.id}}">
+    <image wx:if="{{item.cover_image}}" src="{{item.cover_image}}" class="cover"/>
+    <view class="info">
+      <view class="title">{{item.title}}</view>
+      <view class="meta">{{item.start_time}} | {{item.location}}</view>
+    </view>
+  </view>
+  <view wx:if="{{!conferences.length}}" class="empty">暂无会议</view>
+</view>

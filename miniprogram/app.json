@@ -16,8 +16,8 @@
   },
   "tabBar": {
     "list": [
-      { "pagePath": "pages/index/index", "text": "会议" },
-      { "pagePath": "pages/my/my", "text": "我的" }
+      { "pagePath": "pages/index/index", "text": "会议", "iconPath": "images/tab-home.png", "selectedIconPath": "images/tab-home-active.png" },
+      { "pagePath": "pages/my/my", "text": "我的", "iconPath": "images/tab-my.png", "selectedIconPath": "images/tab-my-active.png" }
     ]
   }
 }

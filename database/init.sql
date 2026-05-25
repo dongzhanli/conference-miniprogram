@@ -13,6 +13,7 @@ CREATE TABLE users (
   email TEXT,
   avatar TEXT,
   status INTEGER DEFAULT 1,
+  view_count INTEGER DEFAULT 0,
   created_at TEXT DEFAULT (datetime('now','localtime')),
   updated_at TEXT DEFAULT (datetime('now','localtime'))
 );
@@ -39,6 +40,7 @@ CREATE TABLE conferences (
   contact_phone TEXT,
   contact_email TEXT,
   status INTEGER DEFAULT 1,
+  view_count INTEGER DEFAULT 0,
   max_participants INTEGER DEFAULT 0,
   banner TEXT,
   refund_policy TEXT,
@@ -62,6 +64,7 @@ CREATE TABLE tickets (
   start_time TEXT,
   end_time TEXT,
   status INTEGER DEFAULT 1,
+  view_count INTEGER DEFAULT 0,
   created_at TEXT DEFAULT (datetime('now','localtime')),
   updated_at TEXT DEFAULT (datetime('now','localtime')),
   FOREIGN KEY (conference_id) REFERENCES conferences(id) ON DELETE CASCADE
@@ -89,6 +92,7 @@ CREATE TABLE registrations (
   accommodation INTEGER DEFAULT 0,
   special_needs TEXT,
   status INTEGER DEFAULT 1,
+  view_count INTEGER DEFAULT 0,
   cancel_reason TEXT,
   refund_amount REAL,
   refund_reason TEXT,
@@ -208,6 +212,7 @@ CREATE TABLE admins (
   last_login_at TEXT,
   last_login_ip TEXT,
   status INTEGER DEFAULT 1,
+  view_count INTEGER DEFAULT 0,
   created_at TEXT DEFAULT (datetime('now','localtime')),
   updated_at TEXT DEFAULT (datetime('now','localtime'))
 );

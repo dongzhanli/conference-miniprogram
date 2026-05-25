@@ -1,0 +1,63 @@
+<view class="container">
+  <!-- 票种信息 -->
+  <view class="ticket-info" wx:if="{{ticketInfo}}">
+    <view class="ticket-name">{{ticketInfo.name}}</view>
+    <view class="ticket-price">¥{{ticketInfo.price}}</view>
+  </view>
+
+  <!-- 报名表单 -->
+  <view class="form">
+    <view class="section-title">报名信息</view>
+
+    <view class="form-item">
+      <text class="label">姓名</text>
+      <input placeholder="请输入姓名" data-field="name" bindinput="inputChange" value="{{form.name}}"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">手机号</text>
+      <input type="number" placeholder="请输入手机号" data-field="phone" bindinput="inputChange" value="{{form.phone}}"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">公司/单位</text>
+      <input placeholder="请输入公司或单位名称" data-field="company" bindinput="inputChange" value="{{form.company}}"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">邮箱</text>
+      <input type="email" placeholder="请输入邮箱" data-field="email" bindinput="inputChange" value="{{form.email}}"/>
+    </view>
+
+    <view class="section-title">发票信息（可选）</view>
+
+    <view class="form-item">
+      <text class="label">发票类型</text>
+      <picker bindchange="inputChange" value="{{form.invoice_type}}" range="{{['不开发票','普票','专票']}}" data-field="invoice_type">
+        <view class="picker">{{['不开发票','普票','专票'][form.invoice_type]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item" wx:if="{{form.invoice_type > 0}}">
+      <text class="label">发票抬头</text>
+      <input placeholder="请输入发票抬头" data-field="invoice_title" bindinput="inputChange" value="{{form.invoice_title}}"/>
+    </view>
+
+    <view class="section-title">其他信息</view>
+
+    <view class="form-item">
+      <text class="label">是否需要住宿</text>
+      <switch checked="{{form.accommodation}}" bindchange="switchChange" data-field="accommodation"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">特殊需求</text>
+      <textarea placeholder="如有特殊需求请备注" data-field="special_needs" bindinput="inputChange" value="{{form.special_needs}}"/>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <button type="primary" bindtap="submit">提交报名</button>
+  </view>
+</view>

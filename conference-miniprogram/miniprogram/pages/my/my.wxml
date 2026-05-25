@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="header">
+    <image class="avatar" src="/static/default-avatar.png" mode="aspectFill"/>
+    <view class="nickname">用户</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">我的报名</view>
+    <view wx:if="{{!registrations.length}}" class="empty">暂无报名记录</view>
+    <view wx:for="{{registrations}}" wx:key="id" class="card" bindtap="goRegDetail" data-id="{{item.id}}">
+      <view class="card-title">{{item.conference_title || '会议报名'}}</view>
+      <view class="card-meta">
+        <text>状态：{{item.status==1?'待缴费':item.status==2?'已缴费':item.status==3?'已取消':'未知'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">我的订单</view>
+    <view wx:if="{{!orders.length}}" class="empty">暂无订单</view>
+    <view wx:for="{{orders}}" wx:key="id" class="card" bindtap="goOrderDetail" data-id="{{item.id}}">
+      <view class="card-title">{{item.order_no}}</view>
+      <view class="card-meta">
+        <text>¥{{item.amount}}</text>
+        <text style="margin-left: 10px;">{{item.status==0?'待支付':item.status==1?'已支付':'已退款'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

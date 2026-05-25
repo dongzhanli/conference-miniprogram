@@ -1,7 +1,7 @@
 <template>
   <div class="dashboard">
-    <el-row :gutter="20">
-      <el-col :span="6">
+    <el-row :gutter="16">
+      <el-col :xs="12" :sm="6">
         <el-card shadow="hover" class="stat-card blue">
           <div class="stat-icon"><el-icon><Calendar /></el-icon></div>
           <div class="stat-info">
@@ -10,16 +10,16 @@
           </div>
         </el-card>
       </el-col>
-      <el-col :span="6">
+      <el-col :xs="12" :sm="6">
         <el-card shadow="hover" class="stat-card green">
           <div class="stat-icon"><el-icon><User /></el-icon></div>
           <div class="stat-info">
-            <div class="stat-value">{{ stats.registrationCount }}</div>
+            <div class="stat-value">{{ stats.registrationCount || 0 }}</div>
             <div class="stat-label">报名人数</div>
           </div>
         </el-card>
       </el-col>
-      <el-col :span="6">
+      <el-col :xs="12" :sm="6">
         <el-card shadow="hover" class="stat-card orange">
           <div class="stat-icon"><el-icon><Money /></el-icon></div>
           <div class="stat-info">
@@ -28,7 +28,7 @@
           </div>
         </el-card>
       </el-col>
-      <el-col :span="6">
+      <el-col :xs="12" :sm="6">
         <el-card shadow="hover" class="stat-card purple">
           <div class="stat-icon"><el-icon><Document /></el-icon></div>
           <div class="stat-info">
@@ -39,17 +39,17 @@
       </el-col>
     </el-row>
 
-    <el-row :gutter="20" style="margin-top: 20px">
-      <el-col :span="16">
+    <el-row :gutter="16" class="mt-16">
+      <el-col :xs="24" :sm="16">
         <el-card>
           <template #header>
             <span>最近报名</span>
           </template>
-          <el-table :data="recentRegistrations" stripe>
-            <el-table-column prop="name" label="姓名" width="100" />
-            <el-table-column prop="phone" label="手机号" width="120" />
-            <el-table-column prop="conference_title" label="会议" />
-            <el-table-column prop="ticket_name" label="票种" width="100" />
+          <el-table :data="recentRegistrations" stripe size="small">
+            <el-table-column prop="name" label="姓名" min-width="80" />
+            <el-table-column prop="phone" label="手机号" min-width="110" />
+            <el-table-column prop="conference_title" label="会议" min-width="120" show-overflow-tooltip />
+            <el-table-column prop="ticket_name" label="票种" min-width="80" />
             <el-table-column prop="status" label="状态" width="80">
               <template #default="{ row }">
                 <el-tag :type="statusMap[row.status]?.type" size="small">
@@ -57,12 +57,11 @@
                 </el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="created_at" label="报名时间" width="160" />
           </el-table>
         </el-card>
       </el-col>
-      <el-col :span="8">
-        <el-card>
+      <el-col :xs="24" :sm="8">
+        <el-card class="rank-card">
           <template #header>
             <span>会议报名排行</span>
           </template>
@@ -100,7 +99,6 @@ const statusMap = {
 
 onMounted(async () => {
   try {
-    // 加载统计数据
     const [statsRes, regRes, confRes] = await Promise.all([
       statsApi.dashboard().catch(() => ({ data: stats.value })),
       registrationApi.list({ page: 1, pageSize: 5 }).catch(() => ({ data: { list: [] } })),
@@ -110,19 +108,17 @@ onMounted(async () => {
     if (statsRes.data) stats.value = statsRes.data
     if (regRes.data?.list) recentRegistrations.value = regRes.data.list
     
-    // 模拟会议排行数据
     if (confRes.data) {
-      conferenceRank.value = confRes.data.slice(0, 5).map((c, i) => ({
+      conferenceRank.value = confRes.data.slice(0, 5).map(c => ({
         id: c.id,
         title: c.title,
-        count: Math.floor(Math.random() * 100) + 10
+        count: c.reg_count || 0
       }))
     }
   } catch (e) {
-    // 使用模拟数据
     stats.value = {
       conferenceCount: 2,
-      registrationCount: 15,
+      registrationCount: 0,
       totalRevenue: 8500,
       orderCount: 12
     }
@@ -135,22 +131,27 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.mt-16 {
+  margin-top: 16px;
+}
+
 .stat-card {
   display: flex;
   align-items: center;
-  padding: 20px;
+  padding: 16px;
 }
 
 .stat-card .stat-icon {
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 24px;
   color: #fff;
-  margin-right: 16px;
+  margin-right: 12px;
+  flex-shrink: 0;
 }
 
 .stat-card.blue .stat-icon { background: #1890ff; }
@@ -159,21 +160,31 @@ onMounted(async () => {
 .stat-card.purple .stat-icon { background: #722ed1; }
 
 .stat-info .stat-value {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: bold;
   color: #333;
 }
 
 .stat-info .stat-label {
-  font-size: 14px;
+  font-size: 13px;
   color: #999;
-  margin-top: 4px;
+  margin-top: 2px;
+}
+
+.rank-card {
+  margin-top: 16px;
+}
+
+@media (min-width: 768px) {
+  .rank-card {
+    margin-top: 0;
+  }
 }
 
 .rank-item {
   display: flex;
   align-items: center;
-  padding: 12px 0;
+  padding: 10px 0;
   border-bottom: 1px solid #f0f0f0;
 }
 
@@ -182,8 +193,8 @@ onMounted(async () => {
 }
 
 .rank-num {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: #f0f0f0;
   display: flex;
@@ -191,7 +202,8 @@ onMounted(async () => {
   justify-content: center;
   font-size: 12px;
   color: #666;
-  margin-right: 12px;
+  margin-right: 10px;
+  flex-shrink: 0;
 }
 
 .rank-num.top {
@@ -201,7 +213,7 @@ onMounted(async () => {
 
 .rank-title {
   flex: 1;
-  font-size: 14px;
+  font-size: 13px;
   color: #333;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -209,7 +221,29 @@ onMounted(async () => {
 }
 
 .rank-count {
-  font-size: 14px;
+  font-size: 13px;
   color: #999;
+  margin-left: 8px;
+}
+
+@media (max-width: 768px) {
+  .stat-card {
+    padding: 12px;
+  }
+  
+  .stat-card .stat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    margin-right: 10px;
+  }
+  
+  .stat-info .stat-value {
+    font-size: 20px;
+  }
+  
+  .stat-info .stat-label {
+    font-size: 12px;
+  }
 }
 </style>

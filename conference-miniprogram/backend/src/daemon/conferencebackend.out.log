@@ -1,0 +1,278 @@
+SQLite connected: C:\conference-miniprogram\database\conference.db
+SQLite connected: C:\conference-miniprogram\database\conference.db
+SQLite connected: C:\conference-miniprogram\database\conference.db
+SQLite connected: C:\conference-miniprogram\database\conference.db
+Backend running on port 3000
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 65ms 510b
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 6ms 1.18kb
+  <-- GET /api/registrations/my
+  --> GET /api/registrations/my 200 5ms 620b
+  <-- GET /api/user/my-orders
+  --> GET /api/user/my-orders 200 3ms 329b
+  <-- GET /mcp
+  --> GET /mcp 404 3ms -
+  <-- GET /favicon.ico
+  --> GET /favicon.ico 404 2ms -
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 1ms 510b
+  <-- GET /favicon.ico
+  --> GET /favicon.ico 404 1ms -
+  <-- GET /wp-admin/install.php?step=1
+  --> GET /wp-admin/install.php?step=1 404 2ms -
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 2ms 1.18kb
+  <-- GET /
+  --> GET / 404 2ms -
+  <-- PROPFIND /
+  --> PROPFIND / 404 0ms -
+  <-- GET /SDK/webLanguage
+  --> GET /SDK/webLanguage 404 1ms -
+  <-- GET /
+  --> GET / 404 2ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /favicon.ico
+  --> GET /favicon.ico 404 1ms -
+  <-- GET /favicon.ico
+  --> GET /favicon.ico 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /favicon.ico
+  --> GET /favicon.ico 404 1ms -
+  <-- GET /assets/index-Bt-5UyVR.js
+  <-- GET /assets/index-BDtFuHUI.css
+  --> GET /assets/index-Bt-5UyVR.js 404 2ms -
+  --> GET /assets/index-BDtFuHUI.css 404 2ms -
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 2ms 510b
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /
+  --> GET / 404 2ms -
+  <-- GET /robots.txt
+  --> GET /robots.txt 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /favicon.ico
+  --> GET /favicon.ico 404 1ms -
+  <-- GET /boaform/admin/formLogin?username=ec8&psd=ec8
+  --> GET /boaform/admin/formLogin?username=ec8&psd=ec8 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /SDK/webLanguage
+  --> GET /SDK/webLanguage 404 1ms -
+  <-- GET /SDK/webLanguage
+  --> GET /SDK/webLanguage 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /favicon.ico
+  --> GET /favicon.ico 404 1ms -
+  <-- GET /SDK/webLanguage
+  --> GET /SDK/webLanguage 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /login
+  --> GET /login 404 2ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- POST /mcp
+  --> POST /mcp 404 1ms -
+  <-- POST /jsonrpc
+  --> POST /jsonrpc 404 0ms -
+  <-- POST /
+  --> POST / 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /favicon.ico
+  --> GET /favicon.ico 404 2ms -
+  <-- GET /wiki
+  --> GET /wiki 404 1ms -
+  <-- GET /SDK/webLanguage
+  --> GET /SDK/webLanguage 404 2ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /
+  --> GET / 404 2ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- GET /favicon.ico
+  --> GET /favicon.ico 404 1ms -
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- PROPFIND /
+  --> PROPFIND / 404 0ms -
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 2ms 510b
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 2ms 510b
+  <-- GET /login
+  --> GET /login 404 2ms -
+  <-- GET /favicon.ico
+  --> GET /favicon.ico 404 4ms -
+  <-- GET /api/admin/registrations?page=1&pageSize=5
+  <-- GET /api/admin/stats/dashboard
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/registrations?page=1&pageSize=5 200 7ms 585b
+  --> GET /api/admin/stats/dashboard 200 9ms 96b
+  --> GET /api/admin/conferences 200 11ms 1.18kb
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/conferences 200 2ms 1.18kb
+  <-- GET /api/admin/registrations?page=1&pageSize=10&conference_id=&status=&keyword=
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/registrations?page=1&pageSize=10&conference_id=&status=&keyword= 200 2ms 586b
+  --> GET /api/admin/conferences 200 2ms 1.18kb
+  <-- GET /api/admin/orders?page=1&pageSize=10&status=&order_no=
+  --> GET /api/admin/orders?page=1&pageSize=10&status=&order_no= 200 5ms 403b
+  <-- GET /api/admin/registrations?page=1&pageSize=5
+  <-- GET /api/admin/stats/dashboard
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/registrations?page=1&pageSize=5 200 3ms 585b
+  --> GET /api/admin/stats/dashboard 200 3ms 96b
+  --> GET /api/admin/conferences 200 4ms 1.18kb
+  <-- GET /api/admin/conferences
+  <-- GET /api/admin/registrations?page=1&pageSize=5
+  <-- GET /api/admin/stats/dashboard
+  --> GET /api/admin/conferences 200 5ms 1.18kb
+  --> GET /api/admin/registrations?page=1&pageSize=5 200 4ms 585b
+  --> GET /api/admin/stats/dashboard 200 5ms 96b
+  <-- POST /api/admin/login
+  --> POST /api/admin/login 200 1ms 49b
+  <-- POST /api/admin/login
+  --> POST /api/admin/login 200 1ms 109b
+  <-- GET /api/admin/registrations?page=1&pageSize=5
+  <-- GET /api/admin/stats/dashboard
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/registrations?page=1&pageSize=5 200 7ms 585b
+  --> GET /api/admin/stats/dashboard 200 6ms 96b
+  --> GET /api/admin/conferences 200 7ms 1.18kb
+  <-- GET /api/admin/orders?page=1&pageSize=10&status=&order_no=
+  --> GET /api/admin/orders?page=1&pageSize=10&status=&order_no= 200 2ms 403b
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 2ms 510b
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/conferences 200 1ms 1.18kb
+  <-- GET /
+  --> GET / 404 1ms -
+  <-- POST /mcp
+  --> POST /mcp 404 0ms -
+  <-- POST /jsonrpc
+  --> POST /jsonrpc 404 1ms -
+  <-- POST /
+  --> POST / 404 1ms -
+  <-- GET /sitemap.xml
+  --> GET /sitemap.xml 404 2ms -
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 4ms 1.18kb
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 2ms 1.18kb
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 1ms 1.18kb
+  <-- POST /api/registrations
+  --> POST /api/registrations 200 2ms 57b
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/conferences 200 2ms 1.18kb
+  <-- PROPFIND /
+  --> PROPFIND / 404 0ms -
+  <-- GET /api/admin/registrations?page=1&pageSize=10&conference_id=&status=&keyword=
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/registrations?page=1&pageSize=10&conference_id=&status=&keyword= 200 2ms 586b
+  --> GET /api/admin/conferences 200 2ms 1.18kb
+  <-- GET /api/admin/registrations?page=1&pageSize=10&conference_id=&status=&keyword=
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/registrations?page=1&pageSize=10&conference_id=&status=&keyword= 200 2ms 586b
+  --> GET /api/admin/conferences 200 2ms 1.18kb
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/conferences 200 2ms 1.18kb
+  <-- GET /api/admin/conferences
+  <-- GET /api/admin/stats/dashboard
+  <-- GET /api/admin/registrations?page=1&pageSize=5
+  --> GET /api/admin/conferences 200 3ms 1.18kb
+  --> GET /api/admin/stats/dashboard 200 2ms 96b
+  --> GET /api/admin/registrations?page=1&pageSize=5 200 4ms 585b
+  <-- POST /api/registrations
+  --> POST /api/registrations 200 1ms 57b
+  <-- GET /api/registrations/my
+  --> GET /api/registrations/my 200 1ms 620b
+  <-- GET /api/user/my-orders
+  --> GET /api/user/my-orders 200 1ms 329b
+  <-- GET /api/registrations/my
+  --> GET /api/registrations/my 200 2ms 620b
+  <-- GET /api/registrations/my
+  --> GET /api/registrations/my 200 2ms 620b
+  <-- GET /api/user/my-orders
+  --> GET /api/user/my-orders 200 2ms 329b
+  <-- GET /api/user/my-orders
+  --> GET /api/user/my-orders 200 1ms 329b
+  <-- GET /api/registrations/my
+  --> GET /api/registrations/my 200 2ms 620b
+  <-- GET /api/user/my-orders
+  --> GET /api/user/my-orders 200 1ms 329b
+  <-- GET /api/admin/registrations?page=1&pageSize=10&conference_id=&status=&keyword=
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/registrations?page=1&pageSize=10&conference_id=&status=&keyword= 200 2ms 586b
+  --> GET /api/admin/conferences 200 2ms 1.18kb
+  <-- GET /api/admin/conferences
+  --> GET /api/admin/conferences 200 2ms 1.18kb
+  <-- GET /api/admin/orders?page=1&pageSize=10&status=&order_no=
+  --> GET /api/admin/orders?page=1&pageSize=10&status=&order_no= 200 2ms 403b
+  <-- POST /api/admin/orders/1/refund
+  --> POST /api/admin/orders/1/refund 200 11ms 54b
+  <-- POST /api/admin/orders/1/refund
+  --> POST /api/admin/orders/1/refund 200 1ms 54b
+  <-- POST /api/admin/orders/1/refund
+  --> POST /api/admin/orders/1/refund 200 1ms 54b
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 2ms 510b
+  <-- GET /api/registrations/my
+  --> GET /api/registrations/my 200 2ms 620b
+  <-- GET /api/user/my-orders
+  --> GET /api/user/my-orders 200 1ms 329b
+  <-- GET /api/admin/orders?page=1&pageSize=10&status=&order_no=
+  --> GET /api/admin/orders?page=1&pageSize=10&status=&order_no= 200 2ms 403b
+  <-- POST /api/admin/orders/1/refund
+  --> POST /api/admin/orders/1/refund 200 1ms 54b
+  <-- POST /api/admin/orders/1/refund
+  --> POST /api/admin/orders/1/refund 200 1ms 54b
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 1ms 1.18kb
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 1ms 510b
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 1ms 1.18kb
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 2ms 510b
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 2ms 1.18kb
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 1ms 510b
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 1ms 1.18kb
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 1ms 510b
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 2ms 1.18kb
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 2ms 510b
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 2ms 1.18kb
+  <-- GET /api/conferences
+  --> GET /api/conferences 200 2ms 510b
+  <-- GET /api/conferences/1
+  --> GET /api/conferences/1 200 2ms 1.18kb
+SQLite connected: C:\conference-miniprogram\database\conference.db
+SQLite connected: C:\conference-miniprogram\database\conference.db
+SQLite connected: C:\conference-miniprogram\database\conference.db

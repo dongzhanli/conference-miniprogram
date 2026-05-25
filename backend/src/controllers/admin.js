@@ -4,9 +4,10 @@ const { success, error } = require('../utils/response');
 exports.dashboard = async (ctx) => {
   const [[{ total_users }]] = await db.query('SELECT COUNT(*) as total_users FROM users');
   const [[{ total_conferences }]] = await db.query('SELECT COUNT(*) as total_conferences FROM conferences');
+  const [[{ total_views }]] = await db.query('SELECT COALESCE(SUM(view_count),0) as total_views FROM conferences');
   const [[{ total_registrations }]] = await db.query('SELECT COUNT(*) as total_registrations FROM registrations');
   const [[{ total_income }]] = await db.query('SELECT COALESCE(SUM(amount),0) as total_income FROM orders WHERE status = 1');
-  ctx.body = success({ total_users, total_conferences, total_registrations, total_income });
+  ctx.body = success({ total_users, total_conferences, total_views, total_registrations, total_income });
 };
 
 exports.listConferences = async (ctx) => {

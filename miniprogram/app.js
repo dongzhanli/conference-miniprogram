@@ -1,7 +1,7 @@
 App({
   globalData: {
     userInfo: null,
-    baseURL: 'http://localhost:3000/api',
+    baseURL: 'http://1.14.148.77:3000/api',
     token: null
   },
   onLaunch() {

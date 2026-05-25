@@ -19,6 +19,8 @@ exports.detail = async (ctx) => {
   const [rows] = await db.query('SELECT * FROM conferences WHERE id = ?', [id]);
   if (!rows.length) return ctx.body = error('会议不存在');
   const [tickets] = await db.query('SELECT * FROM tickets WHERE conference_id = ? AND status = 1', [id]);
+  // 浏览量 +1
+  await db.query('UPDATE conferences SET view_count = view_count + 1 WHERE id = ?', [id]);
   ctx.body = success({ ...rows[0], tickets });
 };
 

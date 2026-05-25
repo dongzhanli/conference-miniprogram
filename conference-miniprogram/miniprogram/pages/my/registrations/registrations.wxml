@@ -1,0 +1,7 @@
+<view class="container">
+  <view wx:for="{{list}}" wx:key="id" class="card">
+    <view class="title">{{item.conference_title}}</view>
+    <view class="meta">状态：{{item.status==1?'待支付':item.status==2?'已支付':'已取消'}}</view>
+  </view>
+  <view wx:if="{{!list.length}}" class="empty">暂无报名记录</view>
+</view>

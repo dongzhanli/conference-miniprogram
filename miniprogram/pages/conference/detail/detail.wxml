@@ -20,7 +20,7 @@
 
   <!-- 票种选择 -->
   <view class="tickets">
-    <view class="section-title">选择票种</view>
+    <view class="section-title">收费标准</view>
     <view wx:for="{{tickets}}" wx:key="id"
       class="ticket-card {{selectedTicket==item.id?'active':''}}"
       bindtap="selectTicket" data-tid="{{item.id}}">
@@ -29,7 +29,7 @@
         <view class="ticket-price">¥{{item.price}}</view>
       </view>
       <view class="ticket-desc">{{item.description}}</view>
-      <view class="ticket-quota">剩余 {{item.quota - item.sold_count}} 张</view>
+      <view class="ticket-quota">剩余 {{item.remainText}}</view>
     </view>
   </view>
 

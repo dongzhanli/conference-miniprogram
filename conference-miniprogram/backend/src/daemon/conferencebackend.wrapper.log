@@ -1,0 +1,4 @@
+2026-05-20 22:04:28 - Starting C:\Program Files\nodejs\node.exe  --harmony C:\conference-miniprogram\backend\node_modules\node-windows\lib\wrapper.js --file C:\conference-miniprogram\backend\src\app.js --scriptoptions= --log "ConferenceBackend wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-05-20 22:04:28 - Started 2408
+2026-05-22 15:10:50 - Starting C:\Program Files\nodejs\node.exe  --harmony C:\conference-miniprogram\backend\node_modules\node-windows\lib\wrapper.js --file C:\conference-miniprogram\backend\src\app.js --scriptoptions= --log "ConferenceBackend wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-05-22 15:10:50 - Started 2752
